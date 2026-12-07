@@ -16,6 +16,11 @@ List<Tarefa> tarefasDoDia(DateTime dia) {
   return tarefas.putIfAbsent(chaveDoDia(dia), () => []);
 }
 
+bool temTarefaNoDia(DateTime dia) {
+  var lista = tarefas[chaveDoDia(dia)];
+  return lista != null && lista.isNotEmpty;
+}
+
 String formatarData(DateTime d) {
   String dia = d.day.toString().padLeft(2, '0');
   String mes = d.month.toString().padLeft(2, '0');
