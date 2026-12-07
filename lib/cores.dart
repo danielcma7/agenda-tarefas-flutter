@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-const roxo = Color(0xFF8E24AA);
-const roxoEscuro = Color(0xFF4A148C);
-const lilas = Color(0xFFE1D5E7);
-const fundo = Color(0xFFF2F2F2);
-const azul = Color(0xFF1E88E5);
-const verde = Color(0xFF43A047);
+const neon = Color(0xFF39FF14);
+const preto = Color(0xFF0D0D0D);
+const painel = Color(0xFF1A1A1A);
+const campo = Color(0xFF262626);
+const cinza = Color(0xFF8A8A8A);
+const amarelo = Color(0xFFFFD600);

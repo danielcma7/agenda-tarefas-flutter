@@ -15,34 +15,49 @@ class AgendaApp extends StatelessWidget {
       title: 'Agenda de Tarefas',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: roxo),
-        scaffoldBackgroundColor: fundo,
+        brightness: Brightness.dark,
+        colorScheme: const ColorScheme.dark(
+          primary: neon,
+          onPrimary: Colors.black,
+          secondary: neon,
+          onSecondary: Colors.black,
+          surface: painel,
+        ),
+        scaffoldBackgroundColor: preto,
         // tudo quadrado, sem borda arredondada
         inputDecorationTheme: const InputDecorationTheme(
           filled: true,
-          fillColor: Colors.white,
+          fillColor: campo,
           isDense: true,
           border: OutlineInputBorder(borderRadius: BorderRadius.zero),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.zero,
-            borderSide: BorderSide(color: Colors.black26),
+            borderSide: BorderSide(color: Color(0xFF3A3A3A)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.zero,
-            borderSide: BorderSide(color: roxoEscuro, width: 2),
+            borderSide: BorderSide(color: neon, width: 2),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: roxoEscuro,
-            foregroundColor: Colors.white,
+            backgroundColor: neon,
+            foregroundColor: Colors.black,
             shape: const RoundedRectangleBorder(),
             minimumSize: const Size(double.infinity, 46),
-            textStyle: const TextStyle(fontWeight: FontWeight.bold),
+            textStyle:
+                const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1),
           ),
         ),
-        datePickerTheme: const DatePickerThemeData(
-          dayShape: WidgetStatePropertyAll(RoundedRectangleBorder()),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: neon,
+            shape: const RoundedRectangleBorder(),
+          ),
+        ),
+        snackBarTheme: const SnackBarThemeData(
+          backgroundColor: neon,
+          contentTextStyle: TextStyle(color: Colors.black),
         ),
       ),
       home: const TelaLogin(),
