@@ -9,16 +9,27 @@ class CabecalhoIcone extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 160,
-      color: lilas,
-      alignment: Alignment.center,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: roxoEscuro, width: 2),
-        ),
-        child: const Icon(Icons.checklist, size: 48, color: roxo),
+      height: 170,
+      color: neon,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            color: Colors.black,
+            child: const Icon(Icons.checklist, size: 46, color: neon),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'MINHAS TAREFAS',
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 3,
+            ),
+          ),
+        ],
       ),
     );
   }

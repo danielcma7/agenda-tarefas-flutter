@@ -11,8 +11,11 @@ class CabecalhoUsuario extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: Colors.white,
-      padding: const EdgeInsets.fromLTRB(20, 20, 8, 20),
+      padding: const EdgeInsets.fromLTRB(20, 20, 8, 16),
+      decoration: const BoxDecoration(
+        color: preto,
+        border: Border(bottom: BorderSide(color: neon, width: 3)),
+      ),
       child: Row(
         children: [
           Expanded(
@@ -22,15 +25,15 @@ class CabecalhoUsuario extends StatelessWidget {
                 Text(
                   'Bem vindo, ${usuarioLogado?.nome ?? ''}!',
                   style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: roxoEscuro),
+                      fontSize: 24, fontWeight: FontWeight.bold, color: neon),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'RA: ${usuarioLogado?.ra ?? ''}',
+                  'MEU RA: ${usuarioLogado?.ra ?? ''}',
                   style: const TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w600),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white70),
                 ),
               ],
             ),
