@@ -61,8 +61,13 @@ class _TelaTarefasState extends State<TelaTarefas> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          shape: const RoundedRectangleBorder(),
-          title: const Text('Nova tarefa'),
+          backgroundColor: painel,
+          shape: const RoundedRectangleBorder(
+            side: BorderSide(color: neon, width: 2),
+          ),
+          title: const Text('NOVA TAREFA',
+              style: TextStyle(
+                  color: neon, fontWeight: FontWeight.bold, letterSpacing: 2)),
           content: TextField(
             controller: ctrl,
             autofocus: true,
@@ -82,7 +87,7 @@ class _TelaTarefasState extends State<TelaTarefas> {
                   adicionar(texto);
                   Navigator.pop(ctx);
                 },
-                child: const Text('Adicionar tarefa'),
+                child: const Text('ADICIONAR'),
               ),
             ),
           ],
@@ -91,18 +96,29 @@ class _TelaTarefasState extends State<TelaTarefas> {
     );
   }
 
+  Widget legenda(Color cor, String texto) {
+    return Row(
+      children: [
+        Container(width: 10, height: 10, color: cor),
+        const SizedBox(width: 6),
+        Text(texto, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+      ],
+    );
+  }
+
   Widget itemTarefa(Tarefa t) {
     return Container(
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.black12)),
+        border: Border(bottom: BorderSide(color: Color(0xFF2A2A2A))),
       ),
       child: Row(
         children: [
-          const SizedBox(width: 10),
-          Container(width: 10, height: 10, color: t.concluida ? verde : azul),
+          Container(width: 5, height: 48, color: t.concluida ? neon : amarelo),
           Checkbox(
             value: t.concluida,
-            activeColor: verde,
+            activeColor: neon,
+            checkColor: Colors.black,
+            side: const BorderSide(color: cinza, width: 2),
             onChanged: (v) => marcar(t, v),
           ),
           Expanded(
@@ -110,8 +126,9 @@ class _TelaTarefasState extends State<TelaTarefas> {
               t.titulo,
               style: TextStyle(
                 fontSize: 15,
-                color: t.concluida ? Colors.black45 : Colors.black87,
+                color: t.concluida ? cinza : Colors.white,
                 decoration: t.concluida ? TextDecoration.lineThrough : null,
+                decorationColor: cinza,
               ),
             ),
           ),
@@ -134,38 +151,49 @@ class _TelaTarefasState extends State<TelaTarefas> {
           children: [
             CabecalhoUsuario(
               botao: IconButton(
-                icon: const Icon(Icons.calendar_month, color: roxoEscuro),
+                icon: const Icon(Icons.calendar_month, color: neon),
                 tooltip: 'Voltar pro calendário',
                 onPressed: () => Navigator.pop(context),
               ),
             ),
             Expanded(
-              child: Container(
-                width: double.infinity,
-                color: roxo,
+              child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Dia ${formatarData(widget.dia)}',
+                      'DIA ${formatarData(widget.dia)}',
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: neon,
                           fontSize: 20,
-                          fontWeight: FontWeight.bold),
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1),
                     ),
+                    const SizedBox(height: 4),
                     Text(
                       '$pendentes pendente(s) - ${lista.length - pendentes} concluída(s)',
                       style: const TextStyle(color: Colors.white70),
                     ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        legenda(amarelo, 'Em andamento'),
+                        const SizedBox(width: 16),
+                        legenda(neon, 'Concluída'),
+                      ],
+                    ),
                     const SizedBox(height: 12),
                     Expanded(
                       child: Container(
-                        color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: painel,
+                          border: Border.all(color: const Color(0xFF2A2A2A)),
+                        ),
                         child: lista.isEmpty
                             ? const Center(
                                 child: Text('Nenhuma tarefa nesse dia',
-                                    style: TextStyle(color: Colors.black45)),
+                                    style: TextStyle(color: cinza)),
                               )
                             : ListView(
                                 children: lista.map(itemTarefa).toList(),
@@ -177,11 +205,11 @@ class _TelaTarefasState extends State<TelaTarefas> {
                       child: InkWell(
                         onTap: abrirDialog,
                         child: Container(
-                          width: 56,
-                          height: 56,
-                          color: roxoEscuro,
+                          width: 58,
+                          height: 58,
+                          color: neon,
                           child: const Icon(Icons.add,
-                              color: Colors.white, size: 32),
+                              color: Colors.black, size: 34),
                         ),
                       ),
                     ),

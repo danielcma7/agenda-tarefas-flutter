@@ -60,7 +60,7 @@ class _TelaLoginState extends State<TelaLogin> {
             Expanded(
               child: Container(
                 width: double.infinity,
-                color: roxo,
+                color: painel,
                 padding: const EdgeInsets.all(24),
                 child: SingleChildScrollView(
                   child: Column(
@@ -68,18 +68,19 @@ class _TelaLoginState extends State<TelaLogin> {
                     children: [
                       const Text('LOGIN',
                           style: TextStyle(
-                              color: Colors.white,
+                              color: neon,
                               fontSize: 22,
-                              fontWeight: FontWeight.bold)),
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 2)),
                       const SizedBox(height: 20),
-                      const Text('Email', style: TextStyle(color: Colors.white)),
+                      const Text('Email', style: TextStyle(color: Colors.white70)),
                       const SizedBox(height: 4),
                       TextField(
                         controller: emailCtrl,
                         keyboardType: TextInputType.emailAddress,
                       ),
                       const SizedBox(height: 14),
-                      const Text('Senha', style: TextStyle(color: Colors.white)),
+                      const Text('Senha', style: TextStyle(color: Colors.white70)),
                       const SizedBox(height: 4),
                       TextField(controller: senhaCtrl, obscureText: true),
                       const SizedBox(height: 24),
@@ -89,7 +90,7 @@ class _TelaLoginState extends State<TelaLogin> {
                         child: Column(
                           children: [
                             const Text('Não é cadastrado?',
-                                style: TextStyle(color: Colors.white)),
+                                style: TextStyle(color: Colors.white70)),
                             GestureDetector(
                               onTap: () {
                                 Navigator.push(
@@ -101,10 +102,10 @@ class _TelaLoginState extends State<TelaLogin> {
                               child: const Text(
                                 'Cadastre-se',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: neon,
                                   fontWeight: FontWeight.bold,
                                   decoration: TextDecoration.underline,
-                                  decorationColor: Colors.white,
+                                  decorationColor: neon,
                                 ),
                               ),
                             ),

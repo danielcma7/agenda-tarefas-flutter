@@ -56,7 +56,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(color: Colors.white)),
+          Text(label, style: const TextStyle(color: Colors.white70)),
           const SizedBox(height: 4),
           TextField(controller: ctrl, obscureText: senha, keyboardType: tipo),
         ],
@@ -83,7 +83,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
               children: [
                 const CabecalhoIcone(),
                 IconButton(
-                  icon: const Icon(Icons.arrow_back, color: roxoEscuro),
+                  icon: const Icon(Icons.arrow_back, color: Colors.black),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -91,7 +91,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
             Expanded(
               child: Container(
                 width: double.infinity,
-                color: roxo,
+                color: painel,
                 padding: const EdgeInsets.all(24),
                 child: SingleChildScrollView(
                   child: Column(
@@ -99,9 +99,10 @@ class _TelaCadastroState extends State<TelaCadastro> {
                     children: [
                       const Text('CADASTRO',
                           style: TextStyle(
-                              color: Colors.white,
+                              color: neon,
                               fontSize: 22,
-                              fontWeight: FontWeight.bold)),
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 2)),
                       const SizedBox(height: 20),
                       campo('Nome', nomeCtrl),
                       campo('RA', raCtrl, tipo: TextInputType.number),

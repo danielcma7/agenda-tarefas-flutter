@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados/memoria.dart';
 import '../widgets/cabecalho_usuario.dart';
+import '../widgets/calendario_mes.dart';
 import 'tela_login.dart';
 import 'tela_tarefas.dart';
 
@@ -23,6 +24,15 @@ class _TelaCalendarioState extends State<TelaCalendario> {
     );
   }
 
+  void abrirDia() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => TelaTarefas(dia: diaEscolhido)),
+    );
+    // atualiza as marcacoes de dias com tarefa
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,49 +41,43 @@ class _TelaCalendarioState extends State<TelaCalendario> {
           children: [
             CabecalhoUsuario(
               botao: IconButton(
-                icon: const Icon(Icons.logout, color: roxoEscuro),
+                icon: const Icon(Icons.logout, color: neon),
                 tooltip: 'Sair',
                 onPressed: sair,
               ),
             ),
             Expanded(
-              child: Container(
-                width: double.infinity,
-                color: roxo,
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Container(
-                        color: Colors.white,
-                        child: CalendarDatePicker(
-                          initialDate: diaEscolhido,
-                          firstDate: DateTime(2020),
-                          lastDate: DateTime(2035),
-                          onDateChanged: (d) {
-                            setState(() => diaEscolhido = d);
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Selecionado: ${formatarData(diaEscolhido)}',
-                        style: const TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 12),
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (_) => TelaTarefas(dia: diaEscolhido)),
-                          );
-                        },
-                        child: const Text('Selecionar o dia'),
-                      ),
-                    ],
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'ESCOLHA O DIA',
+                      style: TextStyle(
+                          color: neon,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 2),
+                    ),
+                    const SizedBox(height: 10),
+                    CalendarioMes(
+                      selecionado: diaEscolhido,
+                      temTarefa: temTarefaNoDia,
+                      aoEscolher: (d) {
+                        setState(() => diaEscolhido = d);
+                      },
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Selecionado: ${formatarData(diaEscolhido)}',
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: abrirDia,
+                      child: const Text('SELECIONAR O DIA'),
+                    ),
+                  ],
                 ),
               ),
             ),
